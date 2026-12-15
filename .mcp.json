@@ -1,8 +1,15 @@
 {
   "mcpServers": {
     "photocraft": {
-      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/photocraft-mcp.sh",
-      "args": []
+      "command": "${PHOTOCRAFT_CLI:-photocraft-cli}",
+      "args": [
+        "mcp",
+        "--headless",
+        "--automation-read-root",
+        "${PHOTOCRAFT_READ_ROOT:-.}",
+        "--automation-write-root",
+        "${PHOTOCRAFT_WRITE_ROOT:-.}"
+      ]
     }
   }
 }

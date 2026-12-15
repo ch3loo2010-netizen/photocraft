@@ -4,27 +4,31 @@
 
 This plugin lets Claude Code edit images in [PhotoCraft](https://github.com/storytold/photocraft), the open-source layered image editor. It uses PhotoCraft's own MCP server (`photocraft-cli mcp --headless`), so Claude works with the real engine: adjustments, filters, selections, layers, smart objects, and PSD and `.pcraft` files.
 
-## Requirements
+## Install
 
-You need `photocraft-cli` installed:
+**1. Install PhotoCraft** so you have `photocraft-cli`:
 
 | OS | How |
 |---|---|
-| Linux | The PhotoCraft `.deb`/`.rpm` release installs `/usr/bin/photocraft-cli` |
-| macOS | Unzip the `photocraft-cli-<version>-macos-<arch>.zip` release asset onto your `PATH` |
+| Windows | Install the MSI from the [PhotoCraft releases](https://github.com/storytold/photocraft/releases). The CLI goes to `%LOCALAPPDATA%\Programs\ArtCraft\PhotoCraft\photocraft-cli.exe`. |
+| Linux | Install the `.deb`/`.rpm` release, which provides `/usr/bin/photocraft-cli`. |
+| macOS | Unzip the `photocraft-cli-<version>-macos-<arch>.zip` release asset onto your `PATH`. |
 | From source | `cargo install --git https://github.com/storytold/photocraft photocraft-cli --locked` |
-| Windows | See [Windows](#windows) |
 
-## Install
+**2. Windows only: tell the plugin where the CLI is.** The MSI does not put it on `PATH`. Run this once in PowerShell, then open a new terminal:
 
-From inside Claude Code:
+```powershell
+[Environment]::SetEnvironmentVariable("PHOTOCRAFT_CLI", "$env:LOCALAPPDATA\Programs\ArtCraft\PhotoCraft\photocraft-cli.exe", "User")
+```
+
+**3. Install the plugin** from inside Claude Code:
 
 ```
 /plugin marketplace add ch3loo2010-netizen/photocraft
 /plugin install photocraft@photocraft-marketplace
 ```
 
-Then restart Claude Code and run `/photocraft:setup` to check that everything works.
+Restart Claude Code in the folder with your pictures, then run `/photocraft:setup` to check that everything works.
 
 ## Usage
 
@@ -41,30 +45,22 @@ The `photocraft` skill teaches Claude the safe workflow: open, preview, find com
 
 ## Where files go
 
-| Folder | Default | Override |
+| Setting | Default | Override (environment variable) |
 |---|---|---|
-| Read root (files Claude may open) | The folder Claude Code was started in | `PHOTOCRAFT_READ_ROOT` |
-| Extra read folders | — | `PHOTOCRAFT_EXTRA_READ_ROOTS=/a:/b` |
-| Write root (all saves and exports) | `<read root>/photocraft-out` | `PHOTOCRAFT_WRITE_ROOT` |
-| CLI binary | Found on `PATH` or in standard install paths | `PHOTOCRAFT_CLI` |
+| Folder PhotoCraft may open files from | The folder Claude Code was started in | `PHOTOCRAFT_READ_ROOT` |
+| Folder PhotoCraft may save into | The same folder | `PHOTOCRAFT_WRITE_ROOT` |
+| CLI binary | `photocraft-cli` on `PATH` | `PHOTOCRAFT_CLI` |
 
-PhotoCraft enforces these folders itself. With the write root kept separate, your original files are never overwritten. You can set these variables in your shell or in the `env` block of Claude Code's `settings.json`.
+PhotoCraft enforces these folders itself and cannot touch anything outside them. Claude exports results into `photocraft-out/` and never reuses an original's file name. To keep outputs completely separate, point `PHOTOCRAFT_WRITE_ROOT` at another folder that already exists. Override paths must be absolute. You can set the variables in your system or shell, or in the `env` block of `~/.claude/settings.json`.
 
-## Windows
-
-The bundled launcher is a bash script. On Windows, register the server directly instead (the skill and commands still work):
-
-```powershell
-claude mcp add photocraft -- "$env:LOCALAPPDATA\Programs\ArtCraft\PhotoCraft\photocraft-cli.exe" mcp --headless --automation-read-root C:\path\to\photos --automation-write-root C:\path\to\photos\photocraft-out
-```
+The plugin starts `photocraft-cli` directly, with no shell script, so it works the same on Windows, macOS and Linux.
 
 ## Layout
 
 ```
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   lets this repo be added as a marketplace
-.mcp.json                         registers the PhotoCraft MCP server
-scripts/photocraft-mcp.sh         launcher: finds photocraft-cli, sets read/write roots
+.mcp.json                         starts photocraft-cli mcp --headless (cross-platform)
 skills/photocraft/SKILL.md        how Claude should drive PhotoCraft
 commands/                         /photocraft:setup, edit, batch, export
 agents/photocraft-batch.md        batch-processing sub-agent
