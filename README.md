@@ -20,7 +20,7 @@ You need `photocraft-cli` installed:
 From inside Claude Code:
 
 ```
-/plugin marketplace add <owner>/photocraft
+/plugin marketplace add ch3loo2010-netizen/photocraft
 /plugin install photocraft@photocraft-marketplace
 ```
 
