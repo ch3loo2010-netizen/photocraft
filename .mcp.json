@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "photocraft": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/photocraft-mcp.sh",
+      "args": []
+    }
+  }
+}

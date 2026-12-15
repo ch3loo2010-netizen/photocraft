@@ -1,14 +1,12 @@
 {
   "name": "photocraft-marketplace",
-  "description": "Marketplace for the photocraft image toolkit plugin.",
-  "owner": {
-    "name": "photocraft"
-  },
+  "description": "Unofficial Claude Code plugin for the PhotoCraft image editor.",
+  "owner": { "name": "photocraft plugin maintainers" },
   "plugins": [
     {
       "name": "photocraft",
       "source": "./",
-      "description": "Image toolkit for Claude Code: inspect, resize, convert, optimize, strip metadata and build contact sheets."
+      "description": "Unofficial plugin: lets Claude drive PhotoCraft (github.com/storytold/photocraft) through its built-in MCP server."
     }
   ]
 }

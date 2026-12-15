@@ -1,7 +1,8 @@
 {
   "name": "photocraft",
-  "version": "0.1.0",
-  "description": "Image toolkit for Claude Code: inspect, resize, convert, optimize, strip metadata and build contact sheets for photos.",
-  "keywords": ["images", "photos", "resize", "optimize", "exif", "webp"],
+  "version": "0.2.0",
+  "description": "Unofficial Claude Code plugin for PhotoCraft, the open-source image editor (github.com/storytold/photocraft). Connects Claude to PhotoCraft's built-in MCP server to open, edit, retouch and export images.",
+  "homepage": "https://github.com/storytold/photocraft",
+  "keywords": ["photocraft", "image-editing", "photo", "mcp", "psd", "retouch"],
   "license": "MIT"
 }
