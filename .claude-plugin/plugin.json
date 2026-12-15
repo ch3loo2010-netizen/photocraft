@@ -1,0 +1,7 @@
+{
+  "name": "photocraft",
+  "version": "0.1.0",
+  "description": "Image toolkit for Claude Code: inspect, resize, convert, optimize, strip metadata and build contact sheets for photos.",
+  "keywords": ["images", "photos", "resize", "optimize", "exif", "webp"],
+  "license": "MIT"
+}

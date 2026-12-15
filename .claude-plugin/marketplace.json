@@ -1,0 +1,14 @@
+{
+  "name": "photocraft-marketplace",
+  "description": "Marketplace for the photocraft image toolkit plugin.",
+  "owner": {
+    "name": "photocraft"
+  },
+  "plugins": [
+    {
+      "name": "photocraft",
+      "source": "./",
+      "description": "Image toolkit for Claude Code: inspect, resize, convert, optimize, strip metadata and build contact sheets."
+    }
+  ]
+}
